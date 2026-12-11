@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud HQ</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="page">
+  <header class="page-header">
+    <h1><span class="cloud-font">Cloud HQ</span></h1>
+  </header>
+
+  <section class="game" aria-label="Gumball machine game">
+    <div class="machine-wrap">
+      <div class="machine-art" id="machine">
+        <img class="machine-base" src="/assets/machine.png" alt="Illustrated pastel gumball machine">
+
+        <!-- Decorative machine stickers -->
+        <img class="machine-sticker sticker-left"
+            src="/assets/sticker.png"
+            alt="">
+
+        <img class="machine-sticker sticker-right"
+            src="/assets/sticker.png"
+            alt="">
+
+        <div class="ball-layers" id="gumballs" aria-hidden="true"></div>
+
+        <img class="knob-overlay" id="knobOverlay" src="/assets/knob-overlay.png" alt="" aria-hidden="true">
+        <button class="knob-hitbox" id="startBtn" type="button" aria-label="Turn the gumball machine knob" title="Turn the knob"></button>
+        <button class="prize-ball" id="prizeBall" type="button" aria-label="Pick up your gumball" hidden>
+          <img id="prizeBallImage" src="/assets/ball-sprite-1.png" alt="">
+        </button>
+      </div>
+    </div>
+    <!-- READ ME desktop icon -->
+      <button class="readme-icon" id="readMeBtn" type="button">
+        <img src="/assets/fish.png" alt="">
+        <span>READ ME!!</span>
+      </button>
+      <p class="status" id="status"></p>
+    <button class="text-button" id="resetBtn" type="button" hidden>Play again</button>
+  </section>
+
+  <footer>Made with a little sugar &amp; a lot of curiosity.</footer>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="questionText">
+    <button class="modal-close" id="closeModal" type="button" aria-label="Close">×</button>
+
+    <div id="questionView">
+      <p class="eyebrow" id="questionType">YOUR QUESTION</p>
+      <h2 id="questionText"></h2>
+      <form id="answerForm">
+        <div id="answerArea"></div>
+        <p class="error" id="error" role="alert"></p>
+        <button class="primary submit" id="submitBtn" type="submit">Send to HQ ↗</button>
+      </form>
+    </div>
+
+    <div class="success-card" id="successCard" hidden>
+      <div class="success-star">✦</div>
+      <h2>Thank you for playing!</h2>
+      <p>Your answer has been sent to the HQ. We look forward to working with you :)</p>
+      <button class="primary" id="againBtn" type="button">Back to the machine</button>
+    </div>
+  </section>
+</div>
+<!-- READ ME WINDOW -->
+<div class="readme-backdrop" id="readMeBackdrop" hidden>
+
+  <section class="readme-window" role="dialog" aria-modal="true" aria-labelledby="readMeTitle">
+
+    <div class="readme-titlebar">
+      <span id="readMeTitle">READ ME!! - Notepad</span>
+
+      <button class="readme-close" id="readMeClose" type="button">×</button>
+    </div>
+
+    <div class="readme-content">
+
+      <p>Dear seeker,</p>
+      <p>Welcome to Saluu's web (˶ˆᗜˆ˵)</p>
+
+      <p>if you'd like a postcard, (and a tiny bit of fun :p)</p>
+
+      <p>------------------------------</p>
+
+      <p>HOW TO PLAY:</p>
+
+      <p>01. Turn the silver knob on the gumball machine. (click it!)</p>
+      <p>02. Pick your gumball from the tray.</p>
+      <p>03. Go crazy!! Have fun!!</p>
+
+      <p>------------------------------</p>
+      <p>~ Saluu <3</p>
+
+      <p><span class="readme-cursor">_</span></p>
+
+    </div>
+
+  </section>
+</div>
+<!-- ALL DONE CAT POPUP -->
+<div class="all-done-backdrop" id="allDoneBackdrop" hidden>
+  <section class="all-done-window">
+
+    <div class="retro-titlebar">
+      <span>Cloud HQ - Congratulations!</span>
+    </div>
+
+    <div class="all-done-content">
+      <h2>Game Over!</h2>
+
+      <img src="/assets/cat.jpg" alt="A little cat">
+
+      <button class="retro-button" id="allDoneOkay" type="button">
+        Okay
+      </button>
+    </div>
+
+  </section>
+</div>
+<!-- LINKS POPUP -->
+<div class="links-backdrop" id="linksBackdrop" hidden>
+  <section class="links-window">
+
+    <div class="retro-titlebar">
+      <span>Cloud HQ - Your little corner of the internet</span>
+      <button class="retro-close" id="linksClose" type="button">×</button>
+    </div>
+
+    <div class="links-content">
+
+      <h2>Before you go...</h2>
+      <p>Here's a little something for you!</p>
+
+      <div class="desktop-links">
+
+        <a class="desktop-link video-link"
+           href="https://youtu.be/zJabFYIHAq8?si=h00eFPGpt7MCMrAY"
+           target="_blank"
+           rel="noopener noreferrer">
+          <img src="/assets/thumb.png" alt="">
+          <span>Moonchild</span>
+        </a>
+
+        <a class="desktop-link"
+           href="https://open.spotify.com/track/1XL42OcPVSNEJoi5ERjaTE?si=a09da624099b4578"
+           target="_blank"
+           rel="noopener noreferrer">
+          <img src="/assets/spotify.png" alt="">
+          <span>Spotify</span>
+        </a>
+
+        <a class="desktop-link"
+           href="https://music.apple.com/in/album/moonchild-live/6841876581?i=6841876745"
+           target="_blank"
+           rel="noopener noreferrer">
+          <img src="/assets/apple.png" alt="">
+          <span>Apple Music</span>
+        </a>
+
+        <a class="desktop-link"
+           href="https://youtu.be/69Y3KtLpZmI?si=Y6A1oBj47QwxCs-x"
+           target="_blank"
+           rel="noopener noreferrer">
+          <img src="/assets/youtube.png" alt="">
+          <span>YouTube</span>
+        </a>
+
+      </div>
+
+      <div class="newsletter-final">
+        <label>
+          <input type="checkbox" id="finalNewsletter">
+          Sign up for Saluu's newsletter?
+        </label>
+      </div>
+
+      <button class="retro-button play-more-button"
+              id="playMoreBtn"
+              type="button"
+              disabled>
+        Play more in 15 seconds
+      </button>
+
+    </div>
+  </section>
+</div>
+
+<!-- NEWSLETTER CONFIRMATION WINDOW -->
+<div class="newsletter-confirm-backdrop" id="newsletterConfirmBackdrop" hidden>
+  <section class="newsletter-confirm-window"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="newsletterConfirmTitle">
+
+    <div class="retro-titlebar">
+      <span id="newsletterConfirmTitle">Cloud HQ - Newsletter</span>
+      <button class="retro-close"
+              id="newsletterConfirmClose"
+              type="button"
+              aria-label="Close">×</button>
+    </div>
+
+    <div class="newsletter-confirm-content">
+      <h2>One little thing!</h2>
+
+      <p id="newsletterConfirmMessage"></p>
+
+      <div id="newsletterAlternateEmailArea" hidden>
+        <label for="newsletterAlternateEmail">
+          Enter your preferred email address:
+        </label>
+        <input
+          id="newsletterAlternateEmail"
+          type="email"
+          placeholder="your@email.com"
+          autocomplete="email">
+      </div>
+
+      <p class="newsletter-confirm-error"
+         id="newsletterConfirmError"
+         role="alert"></p>
+
+      <div class="newsletter-confirm-actions">
+        <button class="retro-button"
+                id="newsletterYes"
+                type="button">Yes</button>
+
+        <button class="retro-button"
+                id="newsletterNo"
+                type="button">No</button>
+
+        <button class="retro-button"
+                id="newsletterSend"
+                type="button"
+                hidden>Confirm email</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
