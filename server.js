@@ -1,10 +1,10 @@
 
 import express from "express";
 import multer from "multer";
-import nodemailer from "nodemailer";
 import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
+import { Resend } from "resend";
 
 dotenv.config();
 
@@ -12,42 +12,74 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-app.use(express.json({ limit: "10kb" }));
 app.use(express.static(path.join(__dirname, "public")));
+app.use(express.json({ limit: "1mb" }));
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 8 * 1024 * 1024, files: 1 },
+  limits: {
+    fileSize: 8 * 1024 * 1024,
+    files: 1
+  },
   fileFilter: (_req, file, callback) => {
-    const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-    if (allowed.includes(file.mimetype)) callback(null, true);
-    else callback(new Error("Please upload a JPG, PNG, WEBP, or GIF image."));
+    const allowed = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ];
+
+    if (allowed.includes(file.mimetype)) {
+      callback(null, true);
+    } else {
+      callback(
+        new Error("Please upload a JPG, PNG, WEBP, or GIF image.")
+      );
+    }
   }
 });
 
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_APP_PASSWORD
+// Email configuration
+const EMAIL_FROM =
+  process.env.EMAIL_FROM || "Cloud HQ <onboarding@resend.dev>";
+
+function getResend() {
+  if (!process.env.RESEND_API_KEY) {
+    throw new Error("Resend API key is not configured.");
   }
-});
 
-const recipient = "vaipaw2001@gmail.com";
+  if (!process.env.EMAIL_TO) {
+    throw new Error("Recipient email is not configured.");
+  }
 
-function validEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  return new Resend(process.env.RESEND_API_KEY);
 }
 
-// Questionnaire answers
+// Send an email through Resend
+async function sendEmail(options) {
+  const resend = getResend();
+
+  const { data, error } = await resend.emails.send({
+    from: EMAIL_FROM,
+    to: [process.env.EMAIL_TO],
+    ...options
+  });
+
+  if (error) {
+    console.error("Resend error:", error);
+    throw new Error(error.message || "Email could not be sent.");
+  }
+
+  return data;
+}
+
+
+// =====================================
+// QUESTIONNAIRE ANSWERS
+// =====================================
+
 app.post("/api/answer", upload.single("picture"), async (req, res) => {
   try {
-    if (!process.env.SMTP_USER || !process.env.SMTP_APP_PASSWORD) {
-      return res.status(500).json({
-        error: "Email is not configured. Check your .env file."
-      });
-    }
-
     const question = String(req.body.question || "").trim();
     const answer = String(req.body.answer || "").trim();
 
@@ -57,66 +89,78 @@ app.post("/api/answer", upload.single("picture"), async (req, res) => {
       });
     }
 
-    await transporter.sendMail({
-      from: process.env.SMTP_USER,
-      to: recipient,
+    const attachments = req.file
+      ? [{
+          filename: req.file.originalname,
+          content: req.file.buffer.toString("base64"),
+          contentType: req.file.mimetype
+        }]
+      : [];
+
+    await sendEmail({
       subject: `Website - ${question}`,
-      text: `Question:\n${question}\n\nAnswer:\n${answer || "(Picture attached)"}\n`,
-      attachments: req.file ? [{
-        filename: req.file.originalname,
-        content: req.file.buffer,
-        contentType: req.file.mimetype
-      }] : []
+      text:
+        `Question:\n${question}\n\n` +
+        `Answer:\n${answer || "(Picture attached)"}\n`,
+      attachments
     });
 
     res.json({ success: true });
+
   } catch (error) {
     console.error("Answer email error:", error);
+
     res.status(500).json({
-      error: "The email could not be sent. Please try again."
+      error: error.message || "The email could not be sent. Please try again."
     });
   }
 });
 
-// Newsletter signup notification
+
+// =====================================
+// NEWSLETTER SIGNUP NOTIFICATIONS
+// =====================================
+
 app.post("/api/newsletter", async (req, res) => {
   try {
-    if (!process.env.SMTP_USER || !process.env.SMTP_APP_PASSWORD) {
-      return res.status(500).json({
-        error: "Email is not configured. Check your .env file."
-      });
-    }
-
     const email = String(req.body.email || "").trim().toLowerCase();
 
-    if (!validEmail(email)) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
       return res.status(400).json({
-        error: "Please enter a valid email address."
+        error: "Please provide a valid email address."
       });
     }
 
-    await transporter.sendMail({
-      from: process.env.SMTP_USER,
-      to: recipient,
-      replyTo: email,
-      subject: "Cloud HQ - Newsletter signup",
+    await sendEmail({
+      subject: "Cloud HQ - New Newsletter Signup",
       text:
-        `Someone has requested to sign up for Saluu's newsletter.\n\n` +
-        `Newsletter email address: ${email}\n\n` +
-        `Please add this address to the newsletter list if appropriate.`
+        `Someone has signed up for Saluu's newsletter!\n\n` +
+        `Newsletter email address: ${email}\n`
     });
 
     res.json({ success: true });
+
   } catch (error) {
     console.error("Newsletter email error:", error);
+
     res.status(500).json({
-      error: "The newsletter request could not be sent. Please try again."
+      error: error.message || "Newsletter signup failed. Please try again."
     });
   }
 });
 
+
+// =====================================
+// ERROR HANDLING
+// =====================================
+
 app.use((error, _req, res, _next) => {
-  if (error instanceof multer.MulterError && error.code === "LIMIT_FILE_SIZE") {
+  if (
+    error instanceof multer.MulterError &&
+    error.code === "LIMIT_FILE_SIZE"
+  ) {
     return res.status(400).json({
       error: "Please choose an image smaller than 8 MB."
     });
@@ -128,5 +172,5 @@ app.use((error, _req, res, _next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Cloud HQ is running at http://localhost:${PORT}`);
+  console.log(`Cloud HQ is running on port ${PORT}`);
 });
