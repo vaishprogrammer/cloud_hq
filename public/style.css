@@ -1016,12 +1016,32 @@ h1 .cloud-font {
   z-index: 5;
 }
 
-/* Responsive positioning */
+/* Mobile: READ ME above the gumball machine */
 @media (max-width: 850px) {
+  .game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
   .readme-icon {
     position: static;
+    order: -1;
     transform: none;
-    margin: 15px auto;
+    margin: 10px auto 18px;
+  }
+
+  .machine-wrap {
+    order: 0;
+  }
+
+  .status {
+    order: 1;
+  }
+
+  #resetBtn {
+    order: 2;
   }
 }
 
@@ -1391,4 +1411,24 @@ h1 .cloud-font {
   left: 64%;
   top: 60%;
   transform: rotate(10deg);
+}
+/* =================================
+   READ ME - THREE INITIAL GLOWS
+================================= */
+
+.readme-icon {
+  animation: readMeGlow 0.8s ease-in-out 3;
+}
+
+@keyframes readMeGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  50% {
+    filter:
+      drop-shadow(0 0 8px #fff)
+      drop-shadow(0 0 18px #a8eaff)
+      drop-shadow(0 0 28px #f5b8e8);
+  }
 }
