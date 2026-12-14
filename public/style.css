@@ -1432,3 +1432,17 @@ h1 .cloud-font {
       drop-shadow(0 0 28px #f5b8e8);
   }
 }
+.page-subtitle {
+  font-family: "Drowner", sans-serif;
+  font-size: 24px;
+  font-weight: normal;
+  color: #FFF3E8;
+  margin: 0 0 18px;
+  text-shadow: 2px 2px 0 #EFA5C4;
+}
+
+@media (max-width: 430px) {
+  .page-subtitle {
+    font-size: 19px;
+  }
+}
