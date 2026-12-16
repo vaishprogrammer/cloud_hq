@@ -82,6 +82,8 @@ app.post("/api/answer", upload.single("picture"), async (req, res) => {
   try {
     const question = String(req.body.question || "").trim();
     const answer = String(req.body.answer || "").trim();
+    const emailId = String(req.body.emailId || "").trim();
+    const newsletterOptIn = String(req.body.newsletterOptIn || "").trim();
 
     if (!question || (!answer && !req.file)) {
       return res.status(400).json({
@@ -97,11 +99,21 @@ app.post("/api/answer", upload.single("picture"), async (req, res) => {
         }]
       : [];
 
+    const isFinalFeedback = question.toLowerCase().includes("final feedback");
+
+    let emailText =
+      `Question:\n${question}\n\n` +
+      `Answer:\n${answer || "(Picture attached)"}\n\n` +
+      `Email ID:\n${emailId || "(Not provided)"}\n`;
+
+    if (isFinalFeedback) {
+      emailText +=
+        `\nNewsletter signup status:\n${newsletterOptIn || "Not specified"}\n`;
+    }
+
     await sendEmail({
       subject: `Website - ${question}`,
-      text:
-        `Question:\n${question}\n\n` +
-        `Answer:\n${answer || "(Picture attached)"}\n`,
+      text: emailText,
       attachments
     });
 
@@ -171,6 +183,6 @@ app.use((error, _req, res, _next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Cloud HQ is running on port ${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running on port ${PORT}`);
 });

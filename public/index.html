@@ -10,10 +10,12 @@
 <main class="page">
   <header class="page-header">
     <h1><span class="cloud-font">Cloud HQ</span></h1>
-    <p class="page-subtitle">Would you like a funzo, physical package?</p>
+    <p class="page-subtitle">would you like a funzo, physical package?</p>
   </header>
 
   <section class="game" aria-label="Gumball machine game">
+    <img src="/assets/two.png" class="spongebob1" alt="">
+    <img src="/assets/one.png" class="spongebob2" alt="">
     <div class="machine-wrap">
       <div class="machine-art" id="machine">
         <img class="machine-base" src="/assets/machine.png" alt="Illustrated pastel gumball machine">
@@ -31,6 +33,26 @@
 
         <img class="knob-overlay" id="knobOverlay" src="/assets/knob-overlay.png" alt="" aria-hidden="true">
         <button class="knob-hitbox" id="startBtn" type="button" aria-label="Turn the gumball machine knob" title="Turn the knob"></button>
+        <img
+          class="spin-arrow1"
+          src="/assets/arrow.png"
+          alt=""
+          aria-hidden="true">
+          <img
+          class="spin-arrow2"
+          src="/assets/arrow.png"
+          alt=""
+          aria-hidden="true">
+          <img
+          class="spin-arrow1"
+          src="/assets/arrow.png"
+          alt=""
+          aria-hidden="true">
+          <img
+          class="spin-arrow2"
+          src="/assets/arrow.png"
+          alt=""
+          aria-hidden="true">
         <button class="prize-ball" id="prizeBall" type="button" aria-label="Pick up your gumball" hidden>
           <img id="prizeBallImage" src="/assets/ball-sprite-1.png" alt="">
         </button>
@@ -45,9 +67,16 @@
     <button class="text-button" id="resetBtn" type="button" hidden>Play again</button>
   </section>
 
-  <footer>Made with a little sugar &amp; a lot of curiosity.</footer>
+  <footer>
+  <span class="footer-message">
+    Made with a little sugar &amp; a lot of curiosity.
+  </span>
+  <span class="copyright">© Saluu, 2026</span>
+</footer>
 </main>
-
+<p class="under-machine-text">
+  Hey snoopy! This is the end of the page :P
+</p>
 <div class="modal-backdrop" id="modalBackdrop" hidden>
   <section class="modal" role="dialog" aria-modal="true" aria-labelledby="questionText">
     <button class="modal-close" id="closeModal" type="button" aria-label="Close">×</button>
@@ -59,15 +88,23 @@
         <div id="answerArea"></div>
         <p class="error" id="error" role="alert"></p>
         <button class="primary submit" id="submitBtn" type="submit">Send to HQ ↗</button>
+        <button class="retro-button" id="skipBonusBtn" type="button" hidden>Skip this question and spin again</button>
       </form>
     </div>
 
     <div class="success-card" id="successCard" hidden>
       <div class="success-star">✦</div>
-      <h2>Thank you for playing!</h2>
-      <p>Your answer has been sent to the HQ. We look forward to working with you :)</p>
-      <button class="primary" id="againBtn" type="button">Back to the machine</button>
-    </div>
+
+        <h2 id="successTitle">You wanna keep playing?</h2>
+
+        <p id="successMessage">
+          The machine is all yours! Spin again for more fun questions :)
+        </p>
+
+        <button class="primary" id="againBtn" type="button">
+        Back to the machine
+        </button>
+      </div>
   </section>
 </div>
 <!-- READ ME WINDOW -->
@@ -76,28 +113,40 @@
   <section class="readme-window" role="dialog" aria-modal="true" aria-labelledby="readMeTitle">
 
     <div class="readme-titlebar">
-      <span id="readMeTitle">READ ME!! - Notepad</span>
+      <span id="readMeTitle">READ ME!! - Instructions.txt  |  Notepad</span>
 
       <button class="readme-close" id="readMeClose" type="button">×</button>
     </div>
 
     <div class="readme-content">
 
-      <p>Dear seeker,</p>
-      <p>Welcome to Saluu's web (˶ˆᗜˆ˵)</p>
+      <p>dear seeker,</p>
+      <p>i'm Saluu,and welcome to my web!</p>
+      <p>(˶ˆᗜˆ˵)/ ˶ᵔ ᵕ ᵔ˶ / ˙ᵕ˙ /◝(ᵔᗜᵔ)◜</p>
 
-      <p>if you'd like a postcard, (and a tiny bit of fun :p)</p>
+      <p>to celebrate the release of my song — moonchild’s (live version), i’m so
+excited to send (fun!!) physical packages to u. If you’d like to receive one,
+pick gumballs from the gumball machine, and answer some questions for
+me!!</p>
 
-      <p>------------------------------</p>
+      <p>--------------------------------</p>
 
-      <p>HOW TO PLAY:</p>
+      <p><centre>★ HOW TO PLAY ★</centre></p>
 
-      <p>01. Turn the silver knob on the gumball machine. (click it!)</p>
-      <p>02. Pick your gumball from the tray.</p>
-      <p>03. Go crazy!! Have fun!!</p>
-
-      <p>------------------------------</p>
-      <p>~ Saluu <3</p>
+      <p>♡ 01. Turn the silver knob on the gumball machine that says "spin". (click on it! - there’s an arrow next to it to help you locate the knob)</p>
+      <p>♡ 02. Once launched, click on the gumball to pick it up from the tray.</p>
+      <p>♡ 03. Go crazy and have fun answering the questions!!</p>
+      <p>♡ 04. Answer every question to unlock the next one!! (especially the * ones)</p>
+      <p>♡ 05. Keep spinning the knob to generate a new Q each time, and ‘continue playing’ until you wish to. A lot of exciting ones in store for you!!</p>
+      <p>--------------------------------</p>
+      <p>(p.s : the first 5 questions are mandatory!! this helps me understand you
+better, and make a package that i think you will really enjoy opening 😋
+after those 5, you can choose to continue playing for funzies or exit the
+application.)
+</p>
+      <p>--------------------------------</p>
+      <p>waiting to read ur answers,</p>
+      <p>Saluu ❈ <3</p>
 
       <p><span class="readme-cursor">_</span></p>
 
@@ -114,12 +163,13 @@
     </div>
 
     <div class="all-done-content">
-      <h2>Game Over!</h2>
+      <h2>MEOW! Game Over!</h2>
 
-      <img src="/assets/cat.JPG" alt="A little cat">
+      <img src="/assets/cat.jpg" alt="A little cat">
+      <p>OR....is it?</p>
 
       <button class="retro-button" id="allDoneOkay" type="button">
-        Okay
+        Continue
       </button>
     </div>
 
@@ -137,7 +187,13 @@
     <div class="links-content">
 
       <h2>Before you go...</h2>
-      <p>Here's a little something for you!</p>
+      <p>i’ve always thought of moonchild like a hand in the dark. finding
+out — a song i’ve written about feeling all kinds of confused,
+makes u feel heard and understood, is truly surreal.</p>
+
+      <p>we recorded this live performance last year and i’m so excited to
+share it with u! listening to this a year on from then, i feel hope and
+i hope u feel it to :P</p>
 
       <div class="desktop-links">
 
@@ -186,9 +242,82 @@
               id="playMoreBtn"
               type="button"
               disabled>
-        Play more in 15 seconds
+        Wanna play more? in 15 seconds
+      </button>
+      <button class="retro-button exit-button"
+        id="exitBtn"
+        type="button">
+        Exit →
       </button>
 
+    </div>
+  </section>
+</div>
+
+<!-- FINAL FEEDBACK WINDOW -->
+<div class="final-flow-backdrop" id="finalFeedbackBackdrop" hidden>
+  <section class="final-flow-window" role="dialog" aria-modal="true" aria-labelledby="finalFeedbackTitle">
+    <div class="retro-titlebar">
+      <span id="finalFeedbackTitle">Cloud HQ - One last question!</span>
+    </div>
+    <div class="final-flow-content">
+      <p>You've answered all the questions! Looks like you were having a lot of fun :)) would you want there to be more questions? suggest some! (you dont have to answer this question haha)</p>
+      <div id="finalFeedbackChoices">
+        <button class="retro-button" id="finalFeedbackYes" type="button">Yes</button>
+        <button class="retro-button" id="finalFeedbackNo" type="button">No</button>
+      </div>
+      <div id="finalFeedbackForm" hidden>
+        <textarea id="finalSuggestion" rows="4" placeholder="Suggest some questions..."></textarea>
+        <label class="newsletter-option">
+          <input type="checkbox" id="finalFeedbackNewsletter">
+          Sign up for Saluu's newsletter?
+        </label>
+        <p class="final-flow-error" id="finalFeedbackError" role="alert"></p>
+        <button class="retro-button" id="sendFinalFeedback" type="button">Send to HQ</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FINAL THANK-YOU WINDOW -->
+<div class="final-flow-backdrop" id="finalThankYouBackdrop" hidden>
+  <section class="final-flow-window" role="dialog" aria-modal="true" aria-labelledby="finalThankYouTitle">
+    <div class="retro-titlebar">
+      <span id="finalThankYouTitle">Cloud HQ - Thank you!</span>
+    </div>
+    <div class="final-flow-content">
+      <div class="final-music-links">
+
+        <a class="final-youtube-thumbnail"
+          href="https://youtu.be/zJabFYIHAq8?si=h00eFPGpt7MCMrAY"
+          target="_blank"
+          rel="noopener noreferrer">
+          <img src="/assets/thumb.png" alt="Watch Moonchild on YouTube">
+          <span>Watch on YouTube ↗</span>
+        </a>
+
+        <div class="final-music-icons">
+
+          <a href="https://open.spotify.com/track/1XL42OcPVSNEJoi5ERjaTE?si=a09da624099b4578"
+            target="_blank" rel="noopener noreferrer">
+            <img src="/assets/spotify.png" alt="Spotify">
+          </a>
+
+          <a href="https://music.youtube.com/watch?v=zJabFYIHAq8"
+            target="_blank" rel="noopener noreferrer">
+            <img src="/assets/youtube.png" alt="YouTube Music">
+          </a>
+
+          <a href="https://music.apple.com/in/album/moonchild-live/6841876581?i=6841876745"
+            target="_blank" rel="noopener noreferrer">
+            <img src="/assets/apple.png" alt="Apple Music">
+          </a>
+
+        </div>
+      </div>
+      <p>Thank you for playing! You can play again from the beginning or Exit.</p>
+      <button class="retro-button" id="playAgainFinal" type="button">Play again!</button>
+      <button class="retro-button" id="exitFinal" type="button">Exit</button>
     </div>
   </section>
 </div>

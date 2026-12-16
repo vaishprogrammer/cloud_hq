@@ -19,46 +19,54 @@ const answerArea = document.getElementById('answerArea');
 const answerForm = document.getElementById('answerForm');
 const errorText = document.getElementById('error');
 const submitBtn = document.getElementById('submitBtn');
+const skipBonusBtn = document.getElementById('skipBonusBtn');
 const againBtn = document.getElementById('againBtn');
 
 const questions = [
   {
     id: "about",
     type: "contact",
-    question: "(pss pss : this information is confidential and will only be accessible to Saluu for sending mail)",
+    question: "(1/5 - p.s : this information is confidential and will only be used by Saluu to send you physical packages via post.)",
     fields: [
-      { name: "username", label: "Username", type: "text", required: true },
-      { name: "email", label: "Email", type: "email", required: true },
-      { name: "altContact", label: "Alt contact (phone number / socials)", type: "text" },
-      { name: "address", label: "Address", type: "textarea" }
+      { name: "username", label: "Username*", type: "text", required: true },
+      { name: "email", label: "Email*", type: "email", required: true },
+      { name: "altContact", label: "Alt contact (phone number / socials)*", type: "text", required: true},
+      { name: "address", label: "Address('-' or 'NA' if you wish to skip)*", type: "textarea", required: true}
     ],
     newsletter: true
   },
   {
-    id: "recently",
-    type: "textarea",
-    question: "what have you been upto?",
-    note: "ive been watching movies lately! a few cozy Christmas ones, animated ones, and thrillers. wide concoction i know 😂 otherwise, just been working on music, gigs, etc.",
-    placeholder: "ive been watching movies lately! a few cozy Christmas ones, animated ones, and thrillers. wide concoction i know 😂 otherwise, just been working on music, gigs, etc.",
-    rows: 4
-  },
-  {
     id: "wish",
     type: "textarea",
-    question: "if you could wish for anything, what object/concept tangible or intangible would you wish existed?",
+    question: "(2/5) if you could wish for anything, what object/concept tangible or intangible would you wish existed?",
     note: "id want the anywhere door, or ring the moon :p",
     placeholder: "id want the anywhere door, or ring the moon :p",
     rows: 4,
     intro: "ring ring : CLOUD HQ incoming -"
   },
   {
+    id: "recently",
+    type: "textarea",
+    question: "(3/5) what have you been upto?",
+    note: "ive been watching movies lately! a few cozy Christmas ones, animated ones, and thrillers. wide concoction i know 😂 otherwise, just been working on music, gigs, etc.",
+    placeholder: "ive been watching movies lately! a few cozy Christmas ones, animated ones, and thrillers. wide concoction i know 😂 otherwise, just been working on music, gigs, etc.",
+    rows: 4
+  },
+  {
     id: "amy-rosa",
     type: "image-choice",
-    question: "this or that",
+    question: "(4/5) this or that - b99 edition",
     options: [
       { label: "Amy", image: "/assets/amy.jpg", value: "Amy" },
       { label: "Rosa", image: "/assets/rosa.jpg", value: "Rosa" }
     ]
+  },
+  {
+    id: "shape",
+    type: "textarea",
+    question: "(5/5) what’s a shape that you like, and colour?",
+    note: "ahaha mine’s a blob",
+    placeholder: "ahaha mine’s a blob"
   },
   {
     id: "animal",
@@ -73,18 +81,71 @@ const questions = [
     placeholder: "Definitely..."
   },
   {
-    id: "shape",
-    type: "textarea",
-    question: "what’s a shape that you like, and colour?",
-    note: "ahaha mine’s a blob",
-    placeholder: "ahaha mine’s a blob"
-  },
-  {
   id: "camera-roll",
   type: "upload",
   question: "Show me something pretty from your camera roll!",
   placeholder: "Choose a picture from your gallery..."
-  }
+  },
+  {
+    id: "random_sentence",
+    type: "textarea",
+    question: "a random sentence you read/heard, that is interesting enough that its swirling in your mind?",
+    note: "ive been watching movies lately! a few cozy Christmas ones, animated ones, and thrillers. wide concoction i know 😂 otherwise, just been working on music, gigs, etc.",
+    placeholder: "(mine’s club penguin or GTA 6 at the moment lol)",
+    rows: 4
+  },
+  {
+    id: "shrek-donkey",
+    type: "image-choice",
+    question: "this or that - shrek edition",
+    options: [
+      { label: "Shrek", image: "/assets/shrek.jpg", value: "Shrek" },
+      { label: "Donkey", image: "/assets/donkey.jpg", value: "Donkey" }
+    ]
+  },
+  {
+    id: "stacy-fiona",
+    type: "image-choice",
+    question: "this or that - princess switch edition",
+    options: [
+      { label: "Stacy", image: "/assets/stacy.jpg", value: "Stacy" },
+      { label: "Fiona", image: "/assets/fiona.jpg", value: "Fiona" }
+    ]
+  },
+  {
+    id: "bts-oned",
+    type: "image-choice",
+    question: "this or that - boy band edition",
+    options: [
+      { label: "BTS", image: "/assets/bts.jpg", value: "BTS" },
+      { label: "One Direction", image: "/assets/oned.jpg", value: "One Direction" }
+    ]
+  },
+  {
+    id: "gta-clubp",
+    type: "image-choice",
+    question: "this or that - video game edition",
+    options: [
+      { label: "GTA", image: "/assets/gta.jpg", value: "GTA-VI" },
+      { label: "Club Penguin", image: "/assets/clubp.jpg", value: "Club Penguin" }
+    ]
+  },
+  {
+    id: "which-place",
+    type: "textarea",
+    question: "if you had the anywhere door (like i wished for hehe) which place would you go first, and why?",
+    note: "ive been watching movies lately! a few cozy Christmas ones, animated ones, and thrillers. wide concoction i know 😂 otherwise, just been working on music, gigs, etc.",
+    placeholder: "(i'd go to japan! or mayeb somewhere in europe like italy or switzerland hehe)",
+    rows: 4
+  },
+  {
+    id: "random-dish",
+    type: "textarea",
+    question: "what’s one random dish you’d wanna have some day? (ficition/non-fiction)",
+    note: "ive been watching movies lately! a few cozy Christmas ones, animated ones, and thrillers. wide concoction i know 😂 otherwise, just been working on music, gigs, etc.",
+    placeholder: "(i want a layered drink, that looks like this windows background wallpaper :p)",
+    rows: 4
+  },
 ];
 
 const extraQuestions = [
@@ -123,6 +184,24 @@ const bonusQuestions = [
   ...questions.slice(requiredQuestionCount),
   ...extraQuestions
 ];
+let shuffledBonusQuestions = [];
+
+function shuffleBonusQuestions() {
+  shuffledBonusQuestions = [...bonusQuestions];
+
+  for (let i = shuffledBonusQuestions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledBonusQuestions[i], shuffledBonusQuestions[j]] =
+      [shuffledBonusQuestions[j], shuffledBonusQuestions[i]];
+  }
+
+  bonusQuestionIndex = 0;
+}
+
+function showFinalFeedback() {
+  modalBackdrop.hidden = true;
+  finalFeedbackBackdrop.hidden = false;
+}
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -318,9 +397,22 @@ function setKnobEnabled(enabled) {
   startBtn.setAttribute('aria-disabled', String(!enabled));
 }
 
+function setKnobGlow(enabled) {
+  knobOverlay.classList.toggle('glow-ready', enabled);
+}
+
+function setPrizeBallGlow(enabled) {
+  prizeBall.classList.toggle('glow-ready', enabled);
+}
+
+// The machine starts in its ready-to-spin state.
+setKnobGlow(true);
+
 function openQuestion() {
   if (!activeQuestion) return;
 
+  skipBonusBtn.hidden = !bonusMode;
+  submitBtn.textContent = bonusMode ? 'Answer' : 'Send to HQ ↗';
   questionView.hidden = false;
   questionCardSuccess.hidden = true;
   questionText.textContent = activeQuestion.question;
@@ -492,6 +584,9 @@ async function startRound() {
   if (busy) return;
 
   busy = true;
+
+  setKnobGlow(false);
+  setPrizeBallGlow(false);
   setKnobEnabled(false);
 
   // If a previous ball/question was waiting, clear it for the new round.
@@ -524,9 +619,7 @@ async function startRound() {
 if (!bonusMode) {
   activeQuestion = questions[requiredQuestionIndex];
 } else {
-  activeQuestion =
-    bonusQuestions[bonusQuestionIndex % bonusQuestions.length];
-
+  activeQuestion = shuffledBonusQuestions[bonusQuestionIndex];
   bonusQuestionIndex++;
 }
 
@@ -541,8 +634,14 @@ previousQuestion = activeQuestion;
   void prizeBall.offsetWidth;
   prizeBall.classList.add('dropping');
 
-  //statusText.textContent = 'Your gumball landed! Pick it up to reveal your question.';
-  setKnobEnabled(true);
+  // Wait for the ball to finish dropping.
+  await wait(720);
+
+  // Make the landed prize ball glow.
+  setPrizeBallGlow(true);
+
+  // Keep the knob disabled until the answer is submitted.
+  setKnobEnabled(false);
   busy = false;
 }
 
@@ -550,6 +649,8 @@ startBtn.addEventListener('click', startRound);
 
 prizeBall.addEventListener('click', () => {
   if (!activeQuestion || busy || answered) return;
+
+  setPrizeBallGlow(false);
   openQuestion();
 });
 
@@ -612,8 +713,9 @@ answerForm.addEventListener('submit', async event => {
 } else if (textarea) {
   data.append('answer', textarea.value.trim());
 }
-
+            
   if (fileInput?.files?.[0]) data.append('picture', fileInput.files[0]);
+  if (savedContactEmail) data.append('emailId', savedContactEmail);
 
   try {
     const response = await fetch('/api/answer', { method: 'POST', body: data });
@@ -622,25 +724,68 @@ answerForm.addEventListener('submit', async event => {
     if (!response.ok) throw new Error(result.error || 'Unable to send your answer.');
 
     answered = true;
-questionView.hidden = true;
-questionCardSuccess.hidden = false;
 
-// Advance the compulsory question counter only after
-// the server confirms that the email was sent.
-if (!bonusMode) {
-  requiredQuestionIndex++;
-}
+    // The answer was successfully sent.
+    // The machine is ready for another round!
+    setPrizeBallGlow(false);
+    setKnobEnabled(true);
+    setKnobGlow(true);
 
-// After question five, show the cat over the thank-you popup.
-if (!bonusMode && requiredQuestionIndex === requiredQuestionCount) {
-  document.getElementById('allDoneBackdrop').hidden = false;
-}
+    questionView.hidden = true;
+    questionCardSuccess.hidden = false;
+
+    // Advance the compulsory question counter only after
+    // the server confirms that the email was sent.
+    if (!bonusMode) {
+    requiredQuestionIndex++;
+    }
+
+    const successTitle = document.getElementById('successTitle');
+    const successMessage = document.getElementById('successMessage');
+
+    // AFTER QUESTION 1
+    if (!bonusMode && requiredQuestionIndex === 1) {
+    successTitle.textContent = "LET THE FUN BEGIN!!";
+    successMessage.textContent = "Are You Ready?";
+    againBtn.textContent = "Start Game!!";
+    }
+
+    // AFTER QUESTIONS 2, 3 AND 4
+    else if (!bonusMode && requiredQuestionIndex >= 2 &&
+            requiredQuestionIndex < requiredQuestionCount) {
+    successTitle.textContent = "That's fun stuff! Keep going...";
+    successMessage.textContent =
+        "Your answer has been sent to the HQ. Spin again for the next question :)";
+    againBtn.textContent = "Back to the machine";
+    }
+
+    // AFTER QUESTION 5 — KEEP THE CAT POPUP
+    if (!bonusMode && requiredQuestionIndex === requiredQuestionCount) {
+    document.getElementById('allDoneBackdrop').hidden = false;
+    }
+
+    if (bonusMode && bonusQuestionIndex >= shuffledBonusQuestions.length) {
+      showFinalFeedback();
+    }
   } catch (error) {
     errorText.textContent = error.message || 'Something went wrong. Please try again.';
   } finally {
     busy = false;
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Send to HQ ↗';
+    submitBtn.textContent = bonusMode ? 'Answer' : 'Send to HQ ↗';
+  }
+});
+
+skipBonusBtn.addEventListener('click', () => {
+  if (!bonusMode || busy) return;
+
+  modalBackdrop.hidden = true;
+  activeQuestion = null;
+
+  if (bonusQuestionIndex >= shuffledBonusQuestions.length) {
+    showFinalFeedback();
+  } else {
+    resetGame();
   }
 });
 
@@ -657,6 +802,9 @@ function resetGame() {
   questionCardSuccess.hidden = true;
 
   machine.classList.remove('turning', 'is-spinning');
+
+  setPrizeBallGlow(false);
+  setKnobGlow(true);
   setKnobEnabled(true);
 
   //statusText.textContent = 'Turn the little knob to play again.';
@@ -696,6 +844,7 @@ const linksBackdrop = document.getElementById('linksBackdrop');
 const linksClose = document.getElementById('linksClose');
 
 const playMoreBtn = document.getElementById('playMoreBtn');
+const exitBtn = document.getElementById('exitBtn');
 
 let countdownTimer = null;
 let secondsLeft = 15;
@@ -708,24 +857,35 @@ allDoneOkay.addEventListener('click', () => {
   startPlayMoreCountdown();
 });
 
+exitBtn.addEventListener('click', () => {
+  if (exitBtn.disabled) return;
+  window.location.href = '/psych.html';
+});
+
 // Countdown runs independently of whether links are opened.
 function startPlayMoreCountdown() {
   clearInterval(countdownTimer);
-
   secondsLeft = 15;
+
   playMoreBtn.disabled = true;
+  linksClose.disabled = true;
+  exitBtn.disabled = true;
+
   playMoreBtn.textContent = `Play more in ${secondsLeft} seconds`;
 
   countdownTimer = setInterval(() => {
     secondsLeft--;
 
     if (secondsLeft > 0) {
-      playMoreBtn.textContent =
-        `Play more in ${secondsLeft} seconds`;
+      playMoreBtn.textContent = `Play more in ${secondsLeft} seconds`;
     } else {
       clearInterval(countdownTimer);
+
       playMoreBtn.disabled = false;
-      playMoreBtn.textContent = 'Play more!';
+      linksClose.disabled = false;
+      exitBtn.disabled = false;
+
+      playMoreBtn.textContent = 'Wanna play more?';
     }
   }, 1000);
 }
@@ -742,9 +902,77 @@ playMoreBtn.addEventListener('click', () => {
   clearInterval(countdownTimer);
 
   bonusMode = true;
+  shuffleBonusQuestions();
   linksBackdrop.hidden = true;
 
   resetGame();
+});
+
+/* =================================
+   FINAL FEEDBACK + THANK-YOU FLOW
+================================= */
+
+const finalFeedbackBackdrop = document.getElementById('finalFeedbackBackdrop');
+const finalFeedbackChoices = document.getElementById('finalFeedbackChoices');
+const finalFeedbackYes = document.getElementById('finalFeedbackYes');
+const finalFeedbackNo = document.getElementById('finalFeedbackNo');
+const finalFeedbackForm = document.getElementById('finalFeedbackForm');
+const finalSuggestion = document.getElementById('finalSuggestion');
+const finalFeedbackNewsletter = document.getElementById('finalFeedbackNewsletter');
+const finalFeedbackError = document.getElementById('finalFeedbackError');
+const sendFinalFeedback = document.getElementById('sendFinalFeedback');
+const finalThankYouBackdrop = document.getElementById('finalThankYouBackdrop'); 
+const playAgainFinal = document.getElementById('playAgainFinal');
+const exitFinal = document.getElementById('exitFinal');
+
+finalFeedbackYes.addEventListener('click', () => {
+  finalFeedbackChoices.hidden = true;
+  finalFeedbackForm.hidden = false;
+});
+
+function goToFinalThankYou() {
+  finalFeedbackBackdrop.hidden = true;
+  finalThankYouBackdrop.hidden = false;
+}
+
+finalFeedbackNo.addEventListener('click', goToFinalThankYou);
+
+sendFinalFeedback.addEventListener('click', async () => {
+  sendFinalFeedback.disabled = true;
+  finalFeedbackError.textContent = 'Sending to HQ...';
+
+  const data = new FormData();
+  data.append('question', 'Final feedback - would you like more questions?');
+  data.append('answer', finalSuggestion.value.trim() || 'No suggestion provided.');
+  data.append('emailId', savedContactEmail);
+  data.append('newsletterOptIn', finalFeedbackNewsletter.checked ? 'Yes' : 'No');
+
+  try {
+    const response = await fetch('/api/answer', {
+      method: 'POST',
+      body: data
+    });
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Unable to send your feedback.');
+    }
+
+    goToFinalThankYou();
+  } catch (error) {
+    finalFeedbackError.textContent =
+      error.message || 'Something went wrong. Please try again.';
+  } finally {
+    sendFinalFeedback.disabled = false;
+  }
+});
+
+playAgainFinal.addEventListener('click', () => {
+  window.location.href = '/';
+});
+
+exitFinal.addEventListener('click', () => {
+  window.location.href = '/psych.html';
 });
 
 /* =================================
