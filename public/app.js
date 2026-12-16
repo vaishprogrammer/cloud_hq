@@ -26,7 +26,7 @@ const questions = [
   {
     id: "about",
     type: "contact",
-    question: "(1/5 - p.s : this information is confidential and will only be used by Saluu to send you physical packages via post.)",
+    question: "before we begin... please fill this information to receive physical packages from Saluu <3",
     fields: [
       { name: "username", label: "Username*", type: "text", required: true },
       { name: "email", label: "Email*", type: "email", required: true },
@@ -38,7 +38,7 @@ const questions = [
   {
     id: "wish",
     type: "textarea",
-    question: "(2/5) if you could wish for anything, what object/concept tangible or intangible would you wish existed?",
+    question: "(1/5) if you could wish for anything, what object/concept tangible or intangible would you wish existed?",
     note: "id want the anywhere door, or ring the moon :p",
     placeholder: "id want the anywhere door, or ring the moon :p",
     rows: 4,
@@ -47,7 +47,7 @@ const questions = [
   {
     id: "recently",
     type: "textarea",
-    question: "(3/5) what have you been upto?",
+    question: "(2/5) what have you been upto?",
     note: "ive been watching movies lately! a few cozy Christmas ones, animated ones, and thrillers. wide concoction i know 😂 otherwise, just been working on music, gigs, etc.",
     placeholder: "ive been watching movies lately! a few cozy Christmas ones, animated ones, and thrillers. wide concoction i know 😂 otherwise, just been working on music, gigs, etc.",
     rows: 4
@@ -55,7 +55,7 @@ const questions = [
   {
     id: "amy-rosa",
     type: "image-choice",
-    question: "(4/5) this or that - b99 edition",
+    question: "(3/5) this or that - b99 edition",
     options: [
       { label: "Amy", image: "/assets/amy.jpg", value: "Amy" },
       { label: "Rosa", image: "/assets/rosa.jpg", value: "Rosa" }
@@ -64,14 +64,14 @@ const questions = [
   {
     id: "shape",
     type: "textarea",
-    question: "(5/5) what’s a shape that you like, and colour?",
+    question: "(4/5) what’s a shape that you like, and colour?",
     note: "ahaha mine’s a blob",
     placeholder: "ahaha mine’s a blob"
   },
   {
     id: "animal",
     type: "textarea",
-    question: "if you were an animal, what would you be and why?",
+    question: "(5/5) if you were an animal, what would you be and why?",
     placeholder: "I'd be a..."
   },
   {
@@ -179,7 +179,7 @@ let requiredQuestionIndex = 0;
 let bonusMode = false;
 let bonusQuestionIndex = 0;
 
-const requiredQuestionCount = 5;
+const requiredQuestionCount = 6;
 const bonusQuestions = [
   ...questions.slice(requiredQuestionCount),
   ...extraQuestions
@@ -478,6 +478,9 @@ function openQuestion() {
   );
 
   answerArea.appendChild(newsletterLabel);
+  const privacyNote = document.createElement('p');
+  privacyNote.textContent = "p.s : this information is confidential and will only be used by Saluu to send you physical packages via post.";
+  answerArea.appendChild(privacyNote);
 
 } else if (activeQuestion.type === 'text') {
   const input = document.createElement('input');
