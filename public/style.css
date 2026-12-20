@@ -39,7 +39,7 @@
 html {
   min-height: 100%;
   background: url("/assets/bg.jpg") center top / cover no-repeat;
-  background-color: #315b35;
+  background-color: #385819;
 }
 
 body {
@@ -325,6 +325,11 @@ footer {
   margin: 0 0 20px;
   padding-right: 12px;
   color: #344b70;
+}
+
+.required-question-marker {
+  color: #d7253d;
+  white-space: nowrap;
 }
 
 .modal input[type=text],
@@ -834,7 +839,7 @@ h1 .cloud-font {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 2px;
 
   width: 200px;
   padding: 10px 5px;
@@ -845,7 +850,7 @@ h1 .cloud-font {
 
   font-family: "Fixedsys", monospace;
   font-size: 20px;
-  text-shadow: 1px 1px 3px #172b50;
+  text-shadow: 0 0 6px rgba(100, 190, 255, 0.95), 0 0 15px rgba(35, 125, 255, 0.85);
 
   cursor: pointer;
 }
@@ -863,6 +868,7 @@ h1 .cloud-font {
 
   animation: fishFloat 1s ease-in-out infinite;
   transition: transform 0.3s ease;
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 18px rgba(255, 255, 255, 0.8));
 }
 
 @keyframes fishFloat {
@@ -1441,9 +1447,9 @@ h1 .cloud-font {
 
   50% {
     filter:
-      drop-shadow(0 0 5px rgba(255, 190, 40, 0.95))
-      drop-shadow(0 0 12px rgba(255, 170, 20, 0.9))
-      drop-shadow(0 0 20px rgba(255, 150, 0, 0.8));
+      drop-shadow(0 0 5px rgba(255, 255, 255, 0.95))
+      drop-shadow(0 0 12px rgba(255, 255, 255, 0.9))
+      drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
   }
 }
 .page-subtitle {
@@ -1529,16 +1535,16 @@ h1 .cloud-font {
 @keyframes prizeBallGlow {
   0%, 100% {
     filter:
-      drop-shadow(0 0 5px rgba(255, 190, 40, 0.95))
-      drop-shadow(0 0 12px rgba(255, 170, 20, 0.9))
-      drop-shadow(0 0 20px rgba(255, 150, 0, 0.8));
+      drop-shadow(0 0 5px rgba(45, 110, 225, 0.95))
+      drop-shadow(0 0 12px rgba(30, 80, 190, 0.9))
+      drop-shadow(0 0 20px rgba(15, 50, 145, 0.8));
   }
 
   50% {
     filter:
-      drop-shadow(0 0 8px rgba(255, 215, 90, 1))
-      drop-shadow(0 0 18px rgba(255, 185, 35, 1))
-      drop-shadow(0 0 30px rgba(255, 155, 0, 0.95));
+      drop-shadow(0 0 8px rgba(115, 170, 255, 1))
+      drop-shadow(0 0 18px rgba(55, 125, 235, 1))
+      drop-shadow(0 0 30px rgba(20, 70, 180, 0.95));
   }
 }
 /* Actual SPIN button image glow */
@@ -1549,15 +1555,15 @@ h1 .cloud-font {
 @keyframes knobImageGlow {
   0%, 100% {
     filter:
-      drop-shadow(0 0 4px rgba(255, 190, 60, 0.85))
-      drop-shadow(0 0 9px rgba(255, 170, 25, 0.75));
+      drop-shadow(0 0 4px rgba(45, 110, 225, 0.85))
+      drop-shadow(0 0 9px rgba(30, 80, 190, 0.75));
   }
 
   50% {
     filter:
-      drop-shadow(0 0 7px rgba(255, 215, 100, 1))
-      drop-shadow(0 0 15px rgba(255, 180, 35, 0.95))
-      drop-shadow(0 0 22px rgba(255, 160, 20, 0.8));
+      drop-shadow(0 0 7px rgba(115, 170, 255, 1))
+      drop-shadow(0 0 15px rgba(55, 125, 235, 0.95))
+      drop-shadow(0 0 22px rgba(20, 70, 180, 0.8));
   }
 }
 /* MOBILE: FIX BACKGROUND WIDTH */
@@ -1637,7 +1643,7 @@ h1 .cloud-font {
 @media (max-width: 760px) {
   html {
     background: url("/assets/phonebg.jpg") center top / cover no-repeat;
-    background-color: #315b35;
+    background-color: #385819;
   }
 }
 @media (max-width: 760px) {
@@ -1645,20 +1651,9 @@ h1 .cloud-font {
     transform: translate(5px, 0);
   }
 }
-.under-machine-text {
-  margin: -20px 0 0;
-  text-align: center;
-  font-family: "Drowner", sans-serif;
-  font-size: 13px;
-  color: white;
-  position: relative;
-  z-index: 2;
-
-  transform: translate(0px, 50px);
-}
 /* DESKTOP: make the machine smaller to fit laptop screens */
 /* DESKTOP: MACHINE SIZE AND POSITION */
-@media (min-width: 761px) {
+@media (min-width: 851px) {
   .machine-wrap {
     width: min(350px, 82vw);
     position: relative;
@@ -1672,11 +1667,6 @@ h1 .cloud-font {
     line-height: 1.15;
     margin-bottom: 0px;
     transform: translateY(-20px);
-  }
-}
-@media (min-width: 761px) {
-  .under-machine-text {
-    transform: translateY(0px) translateX(0px)
   }
 }
 /* DESKTOP: MOVE FISH ICON AND TEXT */
@@ -1866,4 +1856,192 @@ h1 .cloud-font {
 .final-music-icons a:hover,
 .final-youtube-thumbnail:hover {
   opacity: 0.7;
+}
+
+/* Responsive index composition: scale artwork and keep decoration tied to it. */
+@media (min-width: 851px) {
+  html, body { min-height: 100%; }
+  html:has(#machine.turning),
+  html:has(#machine.is-spinning),
+  body:has(#machine.turning),
+  body:has(#machine.is-spinning) {
+    overflow-y: clip;
+  }
+  html {
+    background: url("/assets/bg.jpg") center top / cover no-repeat;
+    background-color: #385819;
+  }
+  .page {
+    width: 100%;
+    max-width: none;
+    min-height: 100svh;
+    padding: clamp(18px, 3vh, 32px) 4vw 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .page-header { margin: 0; }
+  h1 {
+    font-size: clamp(54px, 7vw, 86px);
+    line-height: 1;
+    transform: none;
+  }
+  .page-subtitle {
+    font-size: clamp(16px, 1.4vw, 22px);
+    letter-spacing: clamp(1px, .2vw, 3px);
+    margin: 8px 0 0;
+    transform: none;
+  }
+  .game {
+    flex: 1;
+    min-height: 0;
+    width: min(100%, 1320px);
+    display: block;
+    position: relative;
+  }
+  .machine-scene {
+    position: absolute;
+    width: min(29vw, 46svh, 420px);
+    left: 50%;
+    bottom: 5%;
+    margin: 0;
+    transform: translate(-50%, 0px);
+    aspect-ratio: 960 / 1485;
+  }
+  .machine-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    transform: none;
+  }
+  .readme-icon {
+    position: absolute;
+    left: calc(50% + clamp(180px, 19vw, 310px));
+    top: calc(50% - 100px);
+    transform: translateY(-50%);
+    margin: 0;
+  }
+  .spongebob1, .spongebob2 { display: none; }
+  footer {
+    width: 100%;
+    margin: 0;
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    font-size: clamp(11px, .9vw, 15px);
+  }
+  .footer-message { transform: none; }
+  .copyright { position: fixed; right: 18px; bottom: 12px; }
+}
+
+@media (max-width: 850px) {
+  /* Keep the phone artwork on the document so it moves with the page. */
+  html { background: url("/assets/bg.jpg") center top / cover no-repeat #385819; }
+  body {
+    /* Scale one continuous laptop scene across the full mobile document so
+       the background reaches the bottom content instead of ending mid-page. */
+    background: url("/assets/bg.jpg") center top / auto calc(100% + 132px) no-repeat;
+    background-attachment: scroll;
+  }
+  .page {
+    width: 100%;
+    max-width: none;
+    min-height: 100svh;
+    padding: clamp(18px, 4svh, 42px) clamp(14px, 4vw, 28px) 0;
+  }
+  .page-header { margin: 0; transform: translateY(-20px); }
+  h1 {
+    font-size: clamp(58px, 13vw, 98px);
+    line-height: 1;
+    transform: translateX(-16px);
+  }
+  .page-subtitle {
+    max-width: 100%;
+    font-size: clamp(19px, 4.8vw, 32px);
+    line-height: 1.1;
+    letter-spacing: .01em;
+    margin: 7px auto 0;
+    transform: none;
+  }
+  .game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    position: relative;
+    --machine-width: min(75vw, 80svh, 800px);
+    padding-bottom: min(13.6vw, 14.4svh, 138px);
+  }
+  .readme-icon {
+    position: static;
+    order: 0;
+    width: auto;
+    margin: clamp(12px, 2svh, 20px) auto clamp(28px, 4svh, 48px);
+    padding: 0;
+    transform: none;
+    font-size: clamp(15px, 3.5vw, 22px);
+  }
+  .readme-icon img { width: clamp(90px, 16vw, 135px); height: auto; }
+  .readme-icon span { margin-top: -10px; }
+  .machine-scene {
+    order: 1;
+    width: var(--machine-width);
+    aspect-ratio: 960 / 1485;
+    position: relative;
+    margin: 0 auto;
+    transform: translateY(-30px);
+  }
+  .machine-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    transform: none;
+  }
+  .machine-art .spin-arrow1,
+  .machine-art .spin-arrow2 {
+    display: none;
+  }
+  .spongebob1 {
+    display: block;
+    position: absolute;
+    width: min(43.65vw, 46.38svh, 470.6px);
+    left: -12%;
+    top: 40%;
+    transform: none;
+    z-index: 6;
+  }
+  .spongebob2 {
+    display: block;
+    position: absolute;
+    width: min(35.9vw, 38.15svh, 387.1px);
+    left: auto;
+    right: -10%;
+    top: 82.5%;
+    bottom: auto;
+    transform: none;
+    z-index: 6;
+  }
+  footer {
+    margin: 0;
+    position: static;
+    width: 100%;
+    margin-top: -42px;
+    padding-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px;
+    text-align: left;
+    font-size: clamp(11px, min(1.7vw, 1.8svh, 17.25px), 18px);
+    z-index: 10;
+  }
+  .footer-message { display: block; transform: none; }
+  .copyright {
+    position: static;
+    flex: 0 0 auto;
+    font-size: inherit;
+  }
 }

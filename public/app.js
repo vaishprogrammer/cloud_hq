@@ -26,7 +26,7 @@ const questions = [
   {
     id: "about",
     type: "contact",
-    question: "before we begin... please fill this information to receive physical packages from Saluu <3",
+    question: "before we begin... please fill this form to receive physical packages from Saluu <3",
     fields: [
       { name: "username", label: "Username*", type: "text", required: true },
       { name: "email", label: "Email*", type: "email", required: true },
@@ -62,16 +62,28 @@ const questions = [
     ]
   },
   {
+  id: "camera-roll",
+  type: "upload",
+  question: "(4/5) show me something pretty from your camera roll!",
+  placeholder: "Choose a picture from your gallery..."
+  },
+  {
+    id: "character",
+    type: "textarea",
+    question: "(5/5)if you were a character of a film, cartoon, tv what would you choose to be, and why?",
+    placeholder: "I'd choose..."
+  },
+  {
     id: "shape",
     type: "textarea",
-    question: "(4/5) what’s a shape that you like, and colour?",
+    question: "what’s a shape that you like, and colour?",
     note: "ahaha mine’s a blob",
     placeholder: "ahaha mine’s a blob"
   },
   {
     id: "animal",
     type: "textarea",
-    question: "(5/5) if you were an animal, what would you be and why?",
+    question: "if you were an animal, what would you be and why?",
     placeholder: "I'd be a..."
   },
   {
@@ -79,12 +91,6 @@ const questions = [
     type: "textarea",
     question: "if you had to eat one thing for a week straight, what would you eat?",
     placeholder: "Definitely..."
-  },
-  {
-  id: "camera-roll",
-  type: "upload",
-  question: "Show me something pretty from your camera roll!",
-  placeholder: "Choose a picture from your gallery..."
   },
   {
     id: "random_sentence",
@@ -104,12 +110,21 @@ const questions = [
     ]
   },
   {
-    id: "stacy-fiona",
+    id: "john-vlad",
     type: "image-choice",
-    question: "this or that - princess switch edition",
+    question: "this or that - transylvania edition",
     options: [
-      { label: "Stacy", image: "/assets/stacy.jpg", value: "Stacy" },
-      { label: "Fiona", image: "/assets/fiona.jpg", value: "Fiona" }
+      { label: "John", image: "/assets/john.jpg", value: "Johnny" },
+      { label: "Vlad", image: "/assets/vlad.jpg", value: "Vlad the Dracula" }
+    ]
+  },
+  {
+    id: "frank-wayne",
+    type: "image-choice",
+    question: "this or that - transylvania edition",
+    options: [
+      { label: "Frank", image: "/assets/frank.jpg", value: "Frank-Frankenstein" },
+      { label: "Wayne", image: "/assets/wayne.jpg", value: "Wayne-Warewolf" }
     ]
   },
   {
@@ -122,12 +137,39 @@ const questions = [
     ]
   },
   {
+    id: "woody-buzz",
+    type: "image-choice",
+    question: "this or that - toy story edition",
+    options: [
+      { label: "Woody", image: "/assets/woody.jpg", value: "Woody" },
+      { label: "Buzz", image: "/assets/buzz.jpg", value: "Buzz Lightyear" }
+    ]
+  },
+  {
     id: "gta-clubp",
     type: "image-choice",
     question: "this or that - video game edition",
     options: [
       { label: "GTA", image: "/assets/gta.jpg", value: "GTA-VI" },
       { label: "Club Penguin", image: "/assets/clubp.jpg", value: "Club Penguin" }
+    ]
+  },
+  {
+    id: "joey-phoebe",
+    type: "image-choice",
+    question: "this or that - friends edition",
+    options: [
+      { label: "Joey", image: "/assets/joey.jpg", value: "Joey" },
+      { label: "Phoebe", image: "/assets/phoebe.jpg", value: "Phoebe" }
+    ]
+  },
+  {
+    id: "david-richard",
+    type: "image-choice",
+    question: "this or that - friends edition",
+    options: [
+      { label: "David", image: "/assets/david.jpg", value: "David" },
+      { label: "Richard", image: "/assets/richard.jpg", value: "Richard" }
     ]
   },
   {
@@ -138,28 +180,22 @@ const questions = [
     placeholder: "(i'd go to japan! or mayeb somewhere in europe like italy or switzerland hehe)",
     rows: 4
   },
-  {
-    id: "random-dish",
-    type: "textarea",
-    question: "what’s one random dish you’d wanna have some day? (ficition/non-fiction)",
-    note: "ive been watching movies lately! a few cozy Christmas ones, animated ones, and thrillers. wide concoction i know 😂 otherwise, just been working on music, gigs, etc.",
-    placeholder: "(i want a layered drink, that looks like this windows background wallpaper :p)",
-    rows: 4
-  },
 ];
 
 const extraQuestions = [
-  {
-    id: "character",
-    type: "textarea",
-    question: "if you were a character of a film, cartoon, tv what would you choose to be, and why?",
-    placeholder: "I'd choose..."
-  },
   {
     id: "character-change",
     type: "textarea",
     question: "would you like to change anything about the character?",
     placeholder: "Maybe..."
+  },
+  {
+    id: "random-dish",
+    type: "textarea",
+    question: "what’s one random dish you’d wanna have some day? (fiction/non-fiction)",
+    note: "ive been watching movies lately! a few cozy Christmas ones, animated ones, and thrillers. wide concoction i know 😂 otherwise, just been working on music, gigs, etc.",
+    placeholder: "(i want a layered drink, that looks like this windows background wallpaper :p)",
+    rows: 4
   }
 ];
 
@@ -412,10 +448,18 @@ function openQuestion() {
   if (!activeQuestion) return;
 
   skipBonusBtn.hidden = !bonusMode;
-  submitBtn.textContent = bonusMode ? 'Answer' : 'Send to HQ ↗';
+  submitBtn.textContent = bonusMode ? 'Send to HQ ↗' : 'Send to HQ ↗';
   questionView.hidden = false;
   questionCardSuccess.hidden = true;
   questionText.textContent = activeQuestion.question;
+  const requiredIndex = questions.indexOf(activeQuestion);
+  if (requiredIndex >= 0 && requiredIndex < 6) {
+    const requiredMarker = document.createElement('span');
+    requiredMarker.className = 'required-question-marker';
+    requiredMarker.textContent = ' *';
+    requiredMarker.setAttribute('aria-label', 'required');
+    questionText.appendChild(requiredMarker);
+  }
   questionType.textContent =
     activeQuestion.type === 'multiple' ? 'CHOOSE ONE' :
     activeQuestion.type === 'upload' ? 'PICTURE PRIZE' : 'YOUR QUESTION';
@@ -479,7 +523,7 @@ function openQuestion() {
 
   answerArea.appendChild(newsletterLabel);
   const privacyNote = document.createElement('p');
-  privacyNote.textContent = "p.s : this information is confidential and will only be used by Saluu to send you physical packages via post.";
+  privacyNote.textContent = "*this information is confidential and will only be used by Saluu to send packages.";
   answerArea.appendChild(privacyNote);
 
 } else if (activeQuestion.type === 'text') {
@@ -750,7 +794,7 @@ answerForm.addEventListener('submit', async event => {
     if (!bonusMode && requiredQuestionIndex === 1) {
     successTitle.textContent = "LET THE FUN BEGIN!!";
     successMessage.textContent = "Are You Ready?";
-    againBtn.textContent = "Start Game!!";
+    againBtn.textContent = "Spin again to start the game!!";
     }
 
     // AFTER QUESTIONS 2, 3 AND 4
@@ -775,7 +819,7 @@ answerForm.addEventListener('submit', async event => {
   } finally {
     busy = false;
     submitBtn.disabled = false;
-    submitBtn.textContent = bonusMode ? 'Answer' : 'Send to HQ ↗';
+    submitBtn.textContent = bonusMode ? 'Send to HQ ↗' : 'Send to HQ ↗';
   }
 });
 
